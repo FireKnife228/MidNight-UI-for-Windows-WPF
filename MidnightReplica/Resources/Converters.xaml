@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:core="clr-namespace:MidnightReplica.Core">
+    <core:BoolToVisibilityConverter x:Key="BoolToVis" />
+    <core:InverseBoolToVisibilityConverter x:Key="InverseBoolToVis" />
+    <core:NullToVisibilityConverter x:Key="NullToVis" />
+    <core:IconKeyToGeometryConverter x:Key="IconConverter" />
+    <core:HexToBrushConverter x:Key="HexToBrush" />
+</ResourceDictionary>

@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <FontFamily x:Key="FontPrimary">Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="FontIcons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <sys:Double x:Key="FontSizeLogo">19</sys:Double>
+    <sys:Double x:Key="FontSizeTab">15</sys:Double>
+    <sys:Double x:Key="FontSizeSubTab">14</sys:Double>
+    <sys:Double x:Key="FontSizeBody">13</sys:Double>
+    <sys:Double x:Key="FontSizeSmall">12</sys:Double>
+    <sys:Double x:Key="FontSizeCardHeader">13</sys:Double>
+    <sys:Double x:Key="FontSizeSection">10.5</sys:Double>
+    <sys:Double x:Key="FontSizeSidebar">13.5</sys:Double>
+    <sys:Double x:Key="FontSizeValue">13</sys:Double>
+    <sys:Double x:Key="FontSizeModalTitle">12.5</sys:Double>
+    <sys:Double x:Key="FontSizeLoaderTitle">16</sys:Double>
+    <sys:Double x:Key="FontSizeLoaderLabel">14</sys:Double>
+    <sys:Double x:Key="FontSizeLoaderButton">15</sys:Double>
+    <sys:Double x:Key="FontSizeLauncherTitle">15</sys:Double>
+    <sys:Double x:Key="FontSizeLauncherSmall">13</sys:Double>
+    <sys:Double x:Key="FontSizeWeaponTab">13</sys:Double>
+    <sys:Double x:Key="FontSizeInventoryTitle">11.5</sys:Double>
+</ResourceDictionary>
