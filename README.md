@@ -25,7 +25,8 @@ Launcher
 
 Loader 
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7c931a28-1a56-4602-ad9b-56bc60f98bd3" />
+<img width="901" height="672" alt="image" src="https://github.com/user-attachments/assets/5dc7fb89-dedb-4a16-98bb-30f1b5a13b61" />
+
 
 
 
