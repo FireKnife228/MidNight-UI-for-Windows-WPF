@@ -20,8 +20,11 @@ ESP-превью с drag-and-drop и систему конфигов в JSON.
 ## Скриншоты
 
  Launcher 
+ 
  <img width="875" height="550" alt="image" src="https://github.com/user-attachments/assets/38891f58-8fff-4dad-af23-ab6dea84473a" />
+ 
  Loader
+ 
  <img width="900" height="671" alt="image" src="https://github.com/user-attachments/assets/0d3e50a9-2405-4122-866f-bf90042ae364" />
   
 
