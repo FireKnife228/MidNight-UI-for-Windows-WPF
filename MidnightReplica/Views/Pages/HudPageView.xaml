@@ -1,0 +1,6 @@
+<UserControl x:Class="MidnightReplica.Views.Pages.HudPageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:MidnightReplica.Views.Components">
+    <components:TwoColumnSettings LeftCards="{Binding LeftCards}" RightCards="{Binding RightCards}" />
+</UserControl>

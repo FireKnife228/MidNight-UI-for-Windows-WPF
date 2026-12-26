@@ -1,0 +1,105 @@
+<Window x:Class="MidnightReplica.Views.LoaderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:components="clr-namespace:MidnightReplica.Views.Components"
+        Title="Midnight Loader" Icon="/Assets/Icon.ico" Width="875" Height="550"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen" ShowInTaskbar="True"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" MouseLeftButtonDown="OnDragWindow">
+    <Grid Width="875" Height="550">
+        <Border Background="{StaticResource BrushBgContent}" CornerRadius="8" />
+
+        <!-- Left card: game list -->
+        <Border Canvas.Left="35" Canvas.Top="39" Width="394" Height="473" Background="{StaticResource BrushBgDark}"
+                CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="35,39,0,0">
+            <Canvas Width="394" Height="473">
+                <Border Canvas.Left="20" Canvas.Top="20" Width="354" Height="50" Background="#3D7FA4" CornerRadius="8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="53" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Image x:Name="Cs2Icon" Width="30" Height="30" Stretch="Fill" VerticalAlignment="Center"
+                               Margin="13,0,0,0" HorizontalAlignment="Left" SnapsToDevicePixels="True" />
+                        <TextBlock Grid.Column="1" Text="{Binding GameTitle}" FontFamily="{StaticResource FontPrimary}"
+                                   FontSize="14.5" Foreground="#B4D3E6" VerticalAlignment="Center" />
+                        <Rectangle Grid.Column="2" Width="3" Height="28" Fill="#2ECC71" Margin="0,0,11,0"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+            </Canvas>
+        </Border>
+
+        <!-- Right card: account status, profile and start -->
+        <Border Width="394" Height="473" Background="{StaticResource BrushBgDark}" CornerRadius="10"
+                HorizontalAlignment="Left" VerticalAlignment="Top" Margin="446,39,0,0">
+            <Canvas Width="394" Height="473">
+                <TextBlock Text="Status:" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#C4C4C4"
+                           Canvas.Left="20" Canvas.Top="26" />
+                <TextBlock Text="{Binding Status}" FontFamily="{StaticResource FontPrimary}" FontSize="13.5"
+                           Foreground="#2ECC71" Canvas.Left="214" Canvas.Top="26" Width="160" TextAlignment="Right" />
+
+                <TextBlock Text="Days left:" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#C4C4C4"
+                           Canvas.Left="20" Canvas.Top="52" />
+                <TextBlock Text="{Binding DaysLeft}" FontFamily="{StaticResource FontPrimary}" FontSize="13.5"
+                           Foreground="#C4C4C4" Canvas.Left="214" Canvas.Top="52" Width="160" TextAlignment="Right" />
+
+                <TextBlock Text="Last update:" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#C4C4C4"
+                           Canvas.Left="20" Canvas.Top="78" />
+                <TextBlock Text="{Binding LastUpdate}" FontFamily="{StaticResource FontPrimary}" FontSize="13.5"
+                           Foreground="#C4C4C4" Canvas.Left="214" Canvas.Top="78" Width="160" TextAlignment="Right" />
+
+                <Rectangle Canvas.Left="20" Canvas.Top="95" Width="354" Height="1" Fill="#1A1C21" />
+
+                <CheckBox Canvas.Left="20" Canvas.Top="103" Style="{StaticResource SquareCheckBox}"
+                          IsChecked="{Binding Spoiler, Mode=TwoWay}" />
+                <TextBlock Text="Spoofer" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#C4C4C4"
+                           Canvas.Left="51" Canvas.Top="101" />
+                <Button Canvas.Left="256" Canvas.Top="98" Width="118" Height="24" HorizontalContentAlignment="Right"
+                        Padding="6,0" Style="{StaticResource HoverButton}" ToolTip="Create a new profile"
+                        Command="{Binding NewProfileCommand}">
+                    <TextBlock Text="+ New profile" FontFamily="{StaticResource FontPrimary}" FontSize="13"
+                               Foreground="#9A9EA2" />
+                </Button>
+
+                <components:DropdownField Canvas.Left="20" Canvas.Top="134" Width="354" Height="32" ShowCaret="True"
+                                          FieldBackground="#16181B" FieldPadding="14,0,8,0"
+                                          ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile, Mode=TwoWay}" />
+
+                <Button Canvas.Left="20" Canvas.Top="413" Width="354" Height="40" Style="{StaticResource AccentButton}"
+                        Command="{Binding StartCommand}">
+                    <TextBlock Text="START" FontFamily="{StaticResource FontPrimary}" FontSize="15.5" FontWeight="Normal"
+                               Foreground="#0E2230" />
+                </Button>
+            </Canvas>
+        </Border>
+
+        <!-- Window utility buttons -->
+        <Button HorizontalAlignment="Left" VerticalAlignment="Top" Margin="780,7,0,0" Width="26" Height="26"
+                Style="{StaticResource HoverButton}" ToolTip="Settings" Command="{Binding ToggleSettingsCommand}">
+            <Path Width="15" Height="15" Stretch="Uniform" Data="{StaticResource IconGear}" Fill="#A3B0BC" />
+        </Button>
+        <Button HorizontalAlignment="Left" VerticalAlignment="Top" Margin="828,7,0,0" Width="26" Height="26"
+                Style="{StaticResource HoverButton}" ToolTip="Close" Click="OnCloseClick">
+            <Path Width="15" Height="15" Stretch="Uniform" Data="{StaticResource IconClose}" Fill="#A3B0BC" />
+        </Button>
+
+        <!-- Settings flyout -->
+        <components:SettingsFlyout HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,42,8,0" Width="214"
+                                   Panel.ZIndex="30" DataContext="{Binding Settings}"
+                                   Visibility="{Binding DataContext.IsSettingsOpen, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}" />
+
+        <!-- Loading overlay -->
+        <Grid Panel.ZIndex="40" Background="#B3000000"
+              Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
+            <Border Width="435" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{StaticResource BrushBgContent}" CornerRadius="8">
+                <Border Margin="11,10" Background="#1A1D21" CornerRadius="5">
+                    <TextBlock Text="Startup process initialized" FontFamily="{StaticResource FontPrimary}" FontSize="13.5"
+                               Foreground="#E6E9EC" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

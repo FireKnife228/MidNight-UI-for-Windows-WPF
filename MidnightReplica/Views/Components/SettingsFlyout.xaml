@@ -1,0 +1,53 @@
+<UserControl x:Class="MidnightReplica.Views.Components.SettingsFlyout"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:components="clr-namespace:MidnightReplica.Views.Components"
+             Width="220">
+    <Border Background="{StaticResource BrushBgDark}" CornerRadius="6" BorderBrush="#262B31" BorderThickness="1"
+            Padding="7,8,7,3">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5" Color="#000000" />
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="Language" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                       Height="16" Margin="1,0,0,0" VerticalAlignment="Center" />
+            <components:DropdownField Height="34" Margin="0,2,0,0" FieldPadding="13,0,8,0" FieldBackground="#1A1D21"
+                                      ItemsSource="{Binding Languages}" SelectedItem="{Binding Language, Mode=TwoWay}" />
+
+            <TextBlock Text="ESP DPI Scale" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                       Height="16" Margin="1,9,0,0" VerticalAlignment="Center" />
+            <components:DropdownField Height="34" Margin="0,3,0,0" FieldPadding="13,0,8,0" FieldBackground="#1A1D21"
+                                      ItemsSource="{Binding Scales}" SelectedItem="{Binding EspDpiScale, Mode=TwoWay}" />
+
+            <TextBlock Text="DPI Scale" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                       Height="16" Margin="1,9,0,0" VerticalAlignment="Center" />
+            <components:DropdownField Height="34" Margin="0,3,0,0" FieldPadding="13,0,8,0" FieldBackground="#1A1D21"
+                                      ItemsSource="{Binding Scales}" SelectedItem="{Binding DpiScale, Mode=TwoWay}" />
+
+            <Grid Height="20" Margin="1,9,0,0">
+                <TextBlock Text="Menu key" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                           VerticalAlignment="Center" />
+                <Button HorizontalAlignment="Right" Style="{StaticResource RowAccessoryButton}" Margin="0,0,2,0"
+                        Command="{Binding CycleKeyCommand}" CommandParameter="0" ToolTip="Cycle menu key">
+                    <Path Width="18" Height="11" Stretch="Uniform" Data="{StaticResource IconKeyboard}" Fill="#8FA6BE" />
+                </Button>
+            </Grid>
+            <Grid Height="20" Margin="1,0,0,0">
+                <TextBlock Text="Visuals key" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                           VerticalAlignment="Center" />
+                <Button HorizontalAlignment="Right" Style="{StaticResource RowAccessoryButton}" Margin="0,0,2,0"
+                        Command="{Binding CycleKeyCommand}" CommandParameter="1" ToolTip="Cycle visuals key">
+                    <Path Width="18" Height="11" Stretch="Uniform" Data="{StaticResource IconKeyboard}" Fill="#8FA6BE" />
+                </Button>
+            </Grid>
+            <Grid Height="20" Margin="1,0,0,0">
+                <TextBlock Text="Input key" FontFamily="{StaticResource FontPrimary}" FontSize="13.5" Foreground="#FFFFFF"
+                           VerticalAlignment="Center" />
+                <Button HorizontalAlignment="Right" Style="{StaticResource RowAccessoryButton}" Margin="0,0,2,0"
+                        Command="{Binding CycleKeyCommand}" CommandParameter="2" ToolTip="Cycle input key">
+                    <Path Width="18" Height="11" Stretch="Uniform" Data="{StaticResource IconKeyboard}" Fill="#8FA6BE" />
+                </Button>
+            </Grid>
+        </StackPanel>
+    </Border>
+</UserControl>
