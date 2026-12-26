@@ -28,20 +28,6 @@ ESP-превью с drag-and-drop и систему конфигов в JSON.
  <img width="900" height="671" alt="image" src="https://github.com/user-attachments/assets/0d3e50a9-2405-4122-866f-bf90042ae364" />
   
 
-<table>
-<tr>
-<td align="center"><b>Aimbot — GLOBALS</b><br><img src="Validation/captures/overlay_aimbot_globals.png" width="420" alt="Aimbot Globals"></td>
-<td align="center"><b>Players — ESP Preview</b><br><img src="Validation/captures/overlay_players_enemies.png" width="420" alt="Players Enemies"></td>
-</tr>
-<tr>
-<td align="center"><b>Items — ITEMS</b><br><img src="Validation/captures/overlay_items.png" width="420" alt="Items"></td>
-<td align="center"><b>Configs</b><br><img src="Validation/captures/overlay_configs.png" width="420" alt="Configs"></td>
-</tr>
-</table>
-
-Больше скриншотов — в [`Validation/captures/`](Validation/captures) (27 состояний) и
-[`Validation/compare/`](Validation/compare) (сравнение «референс / реплика»).
-
 ---
 
 ## Возможности
