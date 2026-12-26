@@ -19,9 +19,11 @@ ESP-превью с drag-and-drop и систему конфигов в JSON.
 
 ## Скриншоты
 
-| Launcher | Loader | Success dialog |
+| Launcher | Loader |
 |:---:|:---:|:---:|
-| <img src="Validation/captures/launcher_connecting.png" width="220" alt="Midnight Launcher"> | <img src="Validation/captures/loader_normal.png" width="380" alt="Midnight Loader"> | <img src="Validation/captures/dialog.png" width="180" alt="Successfully dialog"> |
+| <img width="875" height="550" alt="image" src="https://github.com/user-attachments/assets/38891f58-8fff-4dad-af23-ab6dea84473a" />
+ | <img width="900" height="671" alt="image" src="https://github.com/user-attachments/assets/0d3e50a9-2405-4122-866f-bf90042ae364" />
+ | 
 
 <table>
 <tr>
